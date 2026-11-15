@@ -2126,20 +2126,6 @@
     cursor: not-allowed;
 }
 
-/* Donate button icon swap on hover */
-.btn-donate .donate-icon-filled {
-    display: none;
-}
-
-.btn-donate:hover .donate-icon-outline {
-    display: none;
-}
-
-.btn-donate:hover .donate-icon-filled {
-    display: block;
-}
-
-
 /* =========================================
    About Us Tab Styles
    ========================================= */

@@ -26,11 +26,6 @@
   status = 301
 
 [[redirects]]
-  from = "/make-a-donation"
-  to = "/donate"
-  status = 301
-
-[[redirects]]
   from = "/contact"
   to = "/get-involved"
   status = 301
