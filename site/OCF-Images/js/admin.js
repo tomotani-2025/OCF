@@ -208,7 +208,7 @@ async function handleUpload(albumId, files) {
         const bucket = isVideo ? 'videos' : 'images';
 
         try {
-            const urlResponse = await fetch(`${API_BASE}/get-upload-url`, {
+            const urlResponse = await fetch(`${API_BASE}/gallery-get-upload-url`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({

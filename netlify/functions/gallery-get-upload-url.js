@@ -1,8 +1,11 @@
 /**
- * Netlify Function: Get Signed Upload URL from Supabase Storage
+ * Netlify Function: Get Signed Upload URL for the /OCF-Images gallery
  *
  * Returns a signed URL the browser can PUT a file to directly, so large
  * photos/videos never pass through this function's own body-size limit.
+ * Kept separate from get-upload-url.js (used by the blog admin, keyed by
+ * postId) so a gallery album id can never collide with a post id in the
+ * same storage path.
  */
 
 const https = require('https');
@@ -98,8 +101,8 @@ exports.handler = async (event) => {
         const extMatch = filename.match(/\.[^.]+$/);
         const ext = extMatch ? extMatch[0].toLowerCase() : '';
         const sanitizedFilename = sanitizeFilename(filename.replace(/\.[^.]+$/, '')) + ext;
-        // Namespaced so this site never collides with the main OCF site's files in the same buckets.
-        const filePath = `gallery-site/${albumId}/${Date.now()}-${sanitizedFilename}`;
+        // Namespaced so this never collides with the blog's post-id-keyed uploads in the same buckets.
+        const filePath = `ocf-images/${albumId}/${Date.now()}-${sanitizedFilename}`;
 
         const result = await createSignedUploadUrl(bucket, filePath);
         const publicUrl = `${SUPABASE_URL}/storage/v1/object/public/${bucket}/${filePath}`;
