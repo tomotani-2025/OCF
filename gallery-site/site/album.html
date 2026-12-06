@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Album &mdash; OCF Gallery</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="index.html">OCF <span>Gallery</span></a>
+        <nav>
+            <a href="admin.html">Admin</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <p class="breadcrumb"><a href="index.html">All years</a> &rsaquo; <a id="album-year-link" href="index.html"></a></p>
+        <h1 class="page-title" id="album-title"></h1>
+        <p class="page-subtitle" id="album-description"></p>
+
+        <div class="media-grid" id="media-grid"></div>
+        <div class="empty-state" id="empty-state" style="display:none;">
+            <p>No photos or videos in this album yet.</p>
+        </div>
+    </main>
+
+    <footer>Omotani Caring Foundation &mdash; Gallery</footer>
+
+    <div class="lightbox" id="lightbox">
+        <button class="lightbox-close" id="lightbox-close">&times;</button>
+        <button class="lightbox-nav prev" id="lightbox-prev">&lsaquo;</button>
+        <div id="lightbox-content"></div>
+        <button class="lightbox-nav next" id="lightbox-next">&rsaquo;</button>
+    </div>
+
+    <script src="js/supabase-client.js"></script>
+    <script src="js/gallery.js"></script>
+    <script>renderAlbum();</script>
+</body>
+</html>

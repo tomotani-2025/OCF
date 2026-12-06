@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin &mdash; OCF Gallery</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        .admin-wrap { max-width: 900px; }
+        .login-box {
+            max-width: 360px;
+            margin: 80px auto;
+            background: #fff;
+            padding: 32px;
+            border-radius: 14px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+        .login-box h1 { font-size: 22px; margin-top: 0; }
+        .field { margin-bottom: 16px; }
+        .field label { display: block; font-size: 13px; margin-bottom: 6px; color: #555; }
+        .field input, .field textarea, .field select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 14px;
+        }
+        .error-text { color: var(--color-accent-red); font-size: 13px; margin-top: 8px; }
+        .new-album-form {
+            background: #fff;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 32px;
+            display: grid;
+            grid-template-columns: 100px 1fr 1fr auto;
+            gap: 12px;
+            align-items: end;
+        }
+        .year-group { margin-bottom: 28px; }
+        .year-group h2 { font-size: 20px; margin-bottom: 12px; }
+        .album-row {
+            background: #fff;
+            border-radius: 10px;
+            padding: 14px 16px;
+            margin-bottom: 10px;
+        }
+        .album-row-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+        .album-row-title { font-weight: 600; }
+        .album-row-actions button { margin-left: 8px; font-size: 13px; padding: 6px 12px; }
+        .media-manager { margin-top: 14px; display: none; }
+        .media-manager.open { display: block; }
+        .upload-drop {
+            border: 2px dashed #ccc;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            color: #777;
+            margin-bottom: 14px;
+        }
+        .media-thumbs { display: grid; grid-template-columns: repeat(auto-fill, minmax(100px,1fr)); gap: 8px; }
+        .media-thumb { position: relative; }
+        .media-thumb img, .media-thumb video { width: 100%; height: 90px; object-fit: cover; border-radius: 6px; }
+        .media-thumb button {
+            position: absolute; top: 2px; right: 2px;
+            background: rgba(0,0,0,0.6); color: #fff; border: none;
+            border-radius: 50%; width: 22px; height: 22px; cursor: pointer; font-size: 12px;
+        }
+        .upload-progress { font-size: 13px; color: #555; margin-top: 8px; }
+        .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="index.html">OCF <span>Gallery</span></a>
+        <nav>
+            <a href="index.html">View site</a>
+        </nav>
+    </header>
+
+    <main class="container admin-wrap">
+        <div id="login-view" class="login-box">
+            <h1>Admin sign in</h1>
+            <div class="field">
+                <label for="login-email">Email</label>
+                <input type="email" id="login-email" autocomplete="username">
+            </div>
+            <div class="field">
+                <label for="login-password">Password</label>
+                <input type="password" id="login-password" autocomplete="current-password">
+            </div>
+            <button class="btn" id="login-btn" style="width:100%;">Sign in</button>
+            <p class="error-text" id="login-error" style="display:none;"></p>
+        </div>
+
+        <div id="dashboard-view" style="display:none;">
+            <div class="topbar">
+                <h1 class="page-title" style="margin:0;">Manage albums</h1>
+                <button class="btn btn-outline" id="logout-btn">Sign out</button>
+            </div>
+
+            <form class="new-album-form" id="new-album-form">
+                <div class="field" style="margin:0;">
+                    <label>Year</label>
+                    <input type="number" id="new-album-year" placeholder="2026" required>
+                </div>
+                <div class="field" style="margin:0;">
+                    <label>Album title</label>
+                    <input type="text" id="new-album-title" placeholder="Spring Clinic" required>
+                </div>
+                <div class="field" style="margin:0;">
+                    <label>Description (optional)</label>
+                    <input type="text" id="new-album-description" placeholder="">
+                </div>
+                <button class="btn" type="submit">Create album</button>
+            </form>
+            <p class="error-text" id="album-error" style="display:none;"></p>
+
+            <div id="albums-container"></div>
+        </div>
+    </main>
+
+    <script src="js/supabase-client.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>
