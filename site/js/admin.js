@@ -5275,6 +5275,7 @@ function setupTabs() {
         about: document.getElementById('about-tab'),
         mission: document.getElementById('mission-tab'),
         goals: document.getElementById('goals-tab'),
+        pagetext: document.getElementById('pagetext-tab'),
         footer: document.getElementById('footer-tab')
     };
 
@@ -7324,6 +7325,105 @@ class GoalPagesManager {
 
 
 // ============================================================
+// Page Text Manager (Home, Honor and Memory, News + Updates, Contact Us)
+// ============================================================
+
+class PageTextManager {
+    constructor() {
+        this.pages = [
+            { key: 'home', container: 'pagetext-home-fields', saveBtn: 'save-pagetext-home-btn' },
+            { key: 'honor', container: 'pagetext-honor-fields', saveBtn: 'save-pagetext-honor-btn' },
+            { key: 'news', container: 'pagetext-news-fields', saveBtn: 'save-pagetext-news-btn' },
+            { key: 'contact', container: 'pagetext-contact-fields', saveBtn: 'save-pagetext-contact-btn' }
+        ];
+
+        this.init();
+    }
+
+    async init() {
+        for (const page of this.pages) {
+            await this.loadPage(page);
+
+            document.getElementById(page.saveBtn).addEventListener('click', () => this.savePage(page));
+        }
+    }
+
+    async loadPage(page) {
+        const container = document.getElementById(page.container);
+
+        try {
+            const blocks = await pageTextAPI.getByPage(page.key);
+
+            if (!blocks || blocks.length === 0) {
+                container.innerHTML = '<p class="form-help">No text blocks found for this page yet.</p>';
+                return;
+            }
+
+            container.innerHTML = '';
+            blocks.forEach(block => {
+                const row = document.createElement('div');
+                row.className = 'form-row';
+
+                const group = document.createElement('div');
+                group.className = 'form-group';
+
+                const label = document.createElement('label');
+                label.setAttribute('for', `pagetext-field-${block.id}`);
+                label.textContent = block.label;
+
+                const textarea = document.createElement('textarea');
+                textarea.id = `pagetext-field-${block.id}`;
+                textarea.dataset.blockId = block.id;
+                textarea.rows = 3;
+                textarea.value = block.content || '';
+
+                group.appendChild(label);
+                group.appendChild(textarea);
+                row.appendChild(group);
+                container.appendChild(row);
+            });
+        } catch (error) {
+            console.error(`Error loading page text for ${page.key}:`, error);
+            container.innerHTML = '<p class="form-help">Error loading text blocks.</p>';
+        }
+    }
+
+    async savePage(page) {
+        const container = document.getElementById(page.container);
+        const btn = document.getElementById(page.saveBtn);
+        const originalText = btn.textContent;
+        btn.textContent = 'Saving...';
+        btn.disabled = true;
+
+        try {
+            const textareas = container.querySelectorAll('textarea[data-block-id]');
+            await Promise.all(Array.from(textareas).map(textarea =>
+                pageTextAPI.upsert({
+                    id: textarea.dataset.blockId,
+                    page: page.key,
+                    content: textarea.value
+                })
+            ));
+
+            btn.textContent = 'Saved!';
+            btn.classList.add('btn-success');
+
+            setTimeout(() => {
+                btn.textContent = originalText;
+                btn.classList.remove('btn-success');
+                btn.disabled = false;
+            }, 2000);
+        } catch (error) {
+            console.error(`Error saving page text for ${page.key}:`, error);
+            showToast('Error saving page text: ' + error.message, 'error');
+            btn.textContent = originalText;
+            btn.disabled = false;
+        }
+    }
+}
+
+
+// ============================================================
 // Footer Settings Manager
 // ============================================================
 
@@ -7509,5 +7609,6 @@ document.addEventListener('DOMContentLoaded', () => {
     new MissionManager();
     // Expose goalPagesManager globally for inline handlers
     window.goalPagesManager = new GoalPagesManager();
+    new PageTextManager();
     new FooterManager();
 });

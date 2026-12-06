@@ -15,7 +15,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
-<body>
+<body data-text-page="contact">
     <header class="site-header">
         <div class="container">
             <a href="index.html" class="logo">
@@ -46,17 +46,17 @@
     <main>
         <section class="page-header">
             <div class="container">
-                <h1>Contact Us</h1>
+                <h1 data-editable="contact_page_title">Contact Us</h1>
             </div>
         </section>
 
         <section class="contact-intro-section">
             <div class="container">
                 <div class="contact-intro-content">
-                    <h2>Visit and Experience</h2>
-                    <p>It is possible to visit several schools, Batwa families and settlements and the Rafiki Memorial Wildlife Conservation center when you are in Bwindi for purposes of trekking to be among the mountain gorillas in Bwindi Impenetrable National Forest Park [Uganda]. The local rangers and porters will make your trek in the forest enjoyable and amazing!</p>
+                    <h2 data-editable="contact_intro_heading">Visit and Experience</h2>
+                    <p data-editable="contact_intro_text_1">It is possible to visit several schools, Batwa families and settlements and the Rafiki Memorial Wildlife Conservation center when you are in Bwindi for purposes of trekking to be among the mountain gorillas in Bwindi Impenetrable National Forest Park [Uganda]. The local rangers and porters will make your trek in the forest enjoyable and amazing!</p>
 
-                    <p>Children, families, teachers and schools exist in the most remote villages everywhere in our world. We encourage visitors to spend time with the children….they are our future!</p>
+                    <p data-editable="contact_intro_text_2">Children, families, teachers and schools exist in the most remote villages everywhere in our world. We encourage visitors to spend time with the children….they are our future!</p>
                 </div>
             </div>
         </section>
@@ -68,10 +68,10 @@
                         <img src="images/8bce2bb6-cb55-4971-815a-36c82ac6ac96.jpg" alt="Mountain Gorilla Trekking">
                     </div>
                     <div class="feature-content">
-                        <h3>Natural Habitat Adventures</h3>
-                        <p>US Travel companies such as Natural Habitat Adventures [Boulder, Colorado] support local children with ongoing conservation and sustainability initiatives!</p>
-                        <p>Nat Hab offers amazing treks to be among the mountain gorillas of Bwindi and can also introduce you to the local people.</p>
-                        <p>Natural Habitat also offers the most unique small group adventure experiences throughout the world. When you travel with Nat Hab you support our natural environment, sustainability, endangered wildlife and most of all local children and families.</p>
+                        <h3 data-editable="contact_feature_heading">Natural Habitat Adventures</h3>
+                        <p data-editable="contact_feature_text_1">US Travel companies such as Natural Habitat Adventures [Boulder, Colorado] support local children with ongoing conservation and sustainability initiatives!</p>
+                        <p data-editable="contact_feature_text_2">Nat Hab offers amazing treks to be among the mountain gorillas of Bwindi and can also introduce you to the local people.</p>
+                        <p data-editable="contact_feature_text_3">Natural Habitat also offers the most unique small group adventure experiences throughout the world. When you travel with Nat Hab you support our natural environment, sustainability, endangered wildlife and most of all local children and families.</p>
                         <a href="https://www.nathab.com" target="_blank" rel="noopener" class="btn btn-outline">Visit NatHab.com</a>
                     </div>
                 </div>
@@ -81,8 +81,8 @@
         <section class="contact-videos-section">
             <div class="container">
                 <div class="videos-content">
-                    <h2>Videos from Bwindi, Uganda</h2>
-                    <p>Click on the links below and use FULL SCREEN to view the videos of Bwindi, Uganda.</p>
+                    <h2 data-editable="contact_videos_heading">Videos from Bwindi, Uganda</h2>
+                    <p data-editable="contact_videos_text">Click on the links below and use FULL SCREEN to view the videos of Bwindi, Uganda.</p>
 
                     <div class="video-grid">
                         <div class="video-embed">
@@ -99,8 +99,8 @@
         <section class="contact-form-section">
             <div class="container">
                 <div class="contact-form-content">
-                    <h2>Contact the Omotani Caring Foundation</h2>
-                    <p>We welcome your questions, suggestions and support.</p>
+                    <h2 data-editable="contact_form_heading">Contact the Omotani Caring Foundation</h2>
+                    <p data-editable="contact_form_text">We welcome your questions, suggestions and support.</p>
 
                     <div class="contact-form-card">
                         <form class="contact-form" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field">
@@ -173,7 +173,9 @@
     </footer>
 
     <script src="js/main.js?v=3"></script>
+    <script src="js/supabase-client.js?v=4"></script>
     <script src="js/footer-loader.js"></script>
+    <script src="js/page-text-loader.js"></script>
 
     <style>
         /* Contact Intro Section */

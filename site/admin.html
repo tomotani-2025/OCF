@@ -67,6 +67,7 @@
                     <button type="button" class="admin-tab" data-tab="about">About Us</button>
                     <button type="button" class="admin-tab" data-tab="mission">Our Mission</button>
                     <button type="button" class="admin-tab" data-tab="goals">Goal Pages</button>
+                    <button type="button" class="admin-tab" data-tab="pagetext">Page Text</button>
                     <button type="button" class="admin-tab" data-tab="footer">Footer</button>
                 </div>
 
@@ -1558,6 +1559,46 @@ Paul Kirui Photography|http://www.paulkirui-photography.com/"></textarea>
                     </div>
                 </div><!-- End Goal Pages Tab -->
 
+                <!-- Page Text Tab -->
+                <div id="pagetext-tab" class="tab-content" hidden>
+                    <div class="admin-header">
+                        <h1>Page Text</h1>
+                        <p>Edit the text blocks on the Home, Honor and Memory, News + Updates, and Contact Us pages.</p>
+                    </div>
+
+                    <div class="form-section">
+                        <h2>Home Page</h2>
+                        <div id="pagetext-home-fields" class="pagetext-fields">
+                            <div class="loading-message">Loading...</div>
+                        </div>
+                        <button type="button" id="save-pagetext-home-btn" class="btn btn-primary">Save Home Page Text</button>
+                    </div>
+
+                    <div class="form-section">
+                        <h2>Honor and Memory Page</h2>
+                        <div id="pagetext-honor-fields" class="pagetext-fields">
+                            <div class="loading-message">Loading...</div>
+                        </div>
+                        <button type="button" id="save-pagetext-honor-btn" class="btn btn-primary">Save Honor and Memory Text</button>
+                    </div>
+
+                    <div class="form-section">
+                        <h2>News + Updates Page</h2>
+                        <div id="pagetext-news-fields" class="pagetext-fields">
+                            <div class="loading-message">Loading...</div>
+                        </div>
+                        <button type="button" id="save-pagetext-news-btn" class="btn btn-primary">Save News + Updates Text</button>
+                    </div>
+
+                    <div class="form-section">
+                        <h2>Contact Us Page</h2>
+                        <div id="pagetext-contact-fields" class="pagetext-fields">
+                            <div class="loading-message">Loading...</div>
+                        </div>
+                        <button type="button" id="save-pagetext-contact-btn" class="btn btn-primary">Save Contact Us Text</button>
+                    </div>
+                </div><!-- End Page Text Tab -->
+
                 <!-- Footer Tab -->
                 <div id="footer-tab" class="tab-content" hidden>
                     <div class="admin-header">
@@ -1716,9 +1757,9 @@ Paul Kirui Photography|http://www.paulkirui-photography.com/"></textarea>
     </footer>
 
     <script src="js/main.js?v=3"></script>
-    <script src="js/supabase-client.js?v=3"></script>
+    <script src="js/supabase-client.js?v=4"></script>
     <script src="js/auth.js?v=3"></script>
     <script src="js/gallery-admin.js?v=2"></script>
-    <script src="js/admin.js?v=20"></script>
+    <script src="js/admin.js?v=21"></script>
 </body>
 </html>

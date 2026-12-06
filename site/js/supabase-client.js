@@ -236,6 +236,46 @@ const postsAPI = {
     }
 };
 
+// Email Imports API (docs emailed to posts@, awaiting approval)
+// RLS returns rows only to approvers, so this always sends the user's token;
+// anyone else simply gets an empty list.
+const emailImportsAPI = {
+    async request(method, query, body) {
+        const response = await fetch(`${SUPABASE_URL}/rest/v1/email_imports?${query}`, {
+            method,
+            headers: {
+                'apikey': SUPABASE_ANON_KEY,
+                'Authorization': `Bearer ${getAuthToken()}`,
+                'Content-Type': 'application/json',
+                'Prefer': 'return=representation'
+            },
+            body: body ? JSON.stringify(body) : undefined
+        });
+
+        if (!response.ok) {
+            throw new Error(`Email imports request failed: ${response.statusText}`);
+        }
+
+        return response.json();
+    },
+
+    async getPending() {
+        return this.request('GET', 'select=*&status=eq.pending&order=received_at.desc');
+    },
+
+    async setStatus(id, status, extra = {}) {
+        const rows = await this.request('PATCH', `id=eq.${encodeURIComponent(id)}`, {
+            status,
+            handled_at: new Date().toISOString(),
+            ...extra
+        });
+        if (!rows.length) {
+            throw new Error('Only approvers can approve emailed posts');
+        }
+        return rows[0];
+    }
+};
+
 // Gallery API
 const galleryAPI = {
     // Album operations
@@ -593,9 +633,42 @@ const categoriesAPI = {
     }
 };
 
+// Page Text Blocks API (editable text on Home, Honor and Memory,
+// News + Updates, and Contact Us pages)
+const pageTextAPI = {
+    async getAll() {
+        return supabase.query('page_text_blocks', {
+            select: '*',
+            order: 'page.asc,sort_order.asc'
+        });
+    },
+
+    async getByPage(page) {
+        return supabase.query('page_text_blocks', {
+            select: '*',
+            eq: { page },
+            order: 'sort_order.asc'
+        });
+    },
+
+    async upsert(item) {
+        const existing = await supabase.query('page_text_blocks', {
+            select: 'id',
+            eq: { id: item.id }
+        });
+
+        if (existing && existing.length > 0) {
+            return supabase.update('page_text_blocks', item, { id: item.id });
+        } else {
+            return supabase.insert('page_text_blocks', item);
+        }
+    }
+};
+
 // Export for use
 window.supabase = supabase;
 window.postsAPI = postsAPI;
+window.emailImportsAPI = emailImportsAPI;
 window.galleryAPI = galleryAPI;
 window.progressAPI = progressAPI;
 window.aboutAPI = aboutAPI;
@@ -603,3 +676,4 @@ window.missionAPI = missionAPI;
 window.goalPagesAPI = goalPagesAPI;
 window.footerAPI = footerAPI;
 window.categoriesAPI = categoriesAPI;
+window.pageTextAPI = pageTextAPI;

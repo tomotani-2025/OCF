@@ -12,7 +12,7 @@
     <script>if(localStorage.getItem('fontsLoaded'))document.documentElement.classList.add('fonts-loaded')</script>
     <link rel="stylesheet" href="css/styles.css?v=3">
 </head>
-<body>
+<body data-text-page="home">
     <!-- Navigation -->
     <header class="site-header">
         <div class="container">
@@ -48,7 +48,7 @@
                 <img src="images/whatsapp+image+2023-07-30+at+4.45.06+am.jpg" alt="OCF Community">
             </div>
             <div class="hero-content">
-                <h1 class="hero-headline text-left">The Omotani <span class="text-semibold">Caring</span> Foundation is used to support specific charitable, educational, medical, conservation, scientific and humanitarian purposes.</h1>
+                <h1 class="hero-headline text-left" data-editable="home_hero_headline">The Omotani <span class="text-semibold">Caring</span> Foundation is used to support specific charitable, educational, medical, conservation, scientific and humanitarian purposes.</h1>
             </div>
         </section>
 
@@ -56,7 +56,7 @@
         <section class="welcome-section">
             <div class="welcome-content">
                 <div class="welcome-body reveal-on-scroll">
-                    <p class="welcome-text">We collaborate with caring supporters to address the needs and projects that are identified by local people in the USA and specific regions of the world. When directly asked by individuals we may provide caring citizens, who reside in the United States of America, with an easy, legal and trustworthy process to donate and support deserving children and families.</p>
+                    <p class="welcome-text" data-editable="home_welcome_text">We collaborate with caring supporters to address the needs and projects that are identified by local people in the USA and specific regions of the world. When directly asked by individuals we may provide caring citizens, who reside in the United States of America, with an easy, legal and trustworthy process to donate and support deserving children and families.</p>
                 </div>
             </div>
         </section>
@@ -69,10 +69,10 @@
             <div class="offering-content">
                 <div class="offering-list">
                     <div class="offering-item">
-                        <p class="offering-text">We do NOT actively solicit donations. We personally fund over 95% of the OCF projects and activities.</p>
+                        <p class="offering-text" data-editable="home_offering_text_1">We do NOT actively solicit donations. We personally fund over 95% of the OCF projects and activities.</p>
                     </div>
                     <div class="offering-item">
-                        <p class="offering-text">100% of ALL funds donated by family, friends and others are transferred and used to complete the designated project(s).</p>
+                        <p class="offering-text" data-editable="home_offering_text_2">100% of ALL funds donated by family, friends and others are transferred and used to complete the designated project(s).</p>
                     </div>
                 </div>
                 <a href="our-mission.html" class="btn btn-light">Our Mission</a>
@@ -82,11 +82,11 @@
         <!-- Our Clients / Get Involved Section -->
         <section class="clients-section">
             <div class="clients-content">
-                <p class="clients-intro reveal-on-scroll">We encourage you to become involved with our projects by giving of your time and talents. Again, we do not actively solicit funding for our projects.</p>
+                <p class="clients-intro reveal-on-scroll" data-editable="home_clients_intro">We encourage you to become involved with our projects by giving of your time and talents. Again, we do not actively solicit funding for our projects.</p>
 
                 <img src="images/dsc03015.jpg" alt="Children in community" class="clients-image reveal-on-scroll">
 
-                <p class="clients-outro reveal-on-scroll">The trustees independently and personally pay for all administrative, accounting and legal fees.</p>
+                <p class="clients-outro reveal-on-scroll" data-editable="home_clients_outro">The trustees independently and personally pay for all administrative, accounting and legal fees.</p>
 
                 <a href="contact-us.html" class="btn btn-dark">Get Involved</a>
             </div>
@@ -95,8 +95,8 @@
         <!-- Quote Section with Image Background -->
         <section class="quote-section" style="background-image: url('images/PHOTO-2020-07-30-18-09-58-upscaled.jpeg');">
             <div class="quote-content reveal-on-scroll">
-                <h2 class="quote-text">"If you can't feed a hundred people, then feed just one."</h2>
-                <p class="quote-attribution">- Mother Teresa</p>
+                <h2 class="quote-text" data-editable="home_quote_text">"If you can't feed a hundred people, then feed just one."</h2>
+                <p class="quote-attribution" data-editable="home_quote_attribution">- Mother Teresa</p>
             </div>
         </section>
 
@@ -106,7 +106,7 @@
         <!-- Batwa Farms Section -->
         <section class="image-title-section" style="background-image: url('images/group+farm.jpg');">
             <div class="image-title-content reveal-on-scroll">
-                <h2 class="image-title-text">Batwa Farms - Food Independence</h2>
+                <h2 class="image-title-text" data-editable="home_batwa_title">Batwa Farms - Food Independence</h2>
             </div>
         </section>
     </main>
@@ -142,6 +142,8 @@
     </footer>
 
     <script src="js/main.js?v=3"></script>
+    <script src="js/supabase-client.js?v=4"></script>
     <script src="js/footer-loader.js"></script>
+    <script src="js/page-text-loader.js"></script>
 </body>
 </html>

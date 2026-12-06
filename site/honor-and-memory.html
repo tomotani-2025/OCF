@@ -15,7 +15,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
-<body>
+<body data-text-page="honor">
     <header class="site-header">
         <div class="container">
             <a href="index.html" class="logo">
@@ -46,14 +46,14 @@
     <main>
         <section class="page-header">
             <div class="container">
-                <h1>Honor and Memory</h1>
+                <h1 data-editable="honor_page_title">Honor and Memory</h1>
             </div>
         </section>
 
         <section class="honor-intro-section">
             <div class="container">
                 <div class="honor-intro-content">
-                    <p>We honor and remember those who have touched our lives and made a lasting difference in the world. Their spirit of compassion and generosity continues to inspire our work.</p>
+                    <p data-editable="honor_intro_text">We honor and remember those who have touched our lives and made a lasting difference in the world. Their spirit of compassion and generosity continues to inspire our work.</p>
                 </div>
             </div>
         </section>
@@ -196,7 +196,9 @@
     </footer>
 
     <script src="js/main.js?v=3"></script>
+    <script src="js/supabase-client.js?v=4"></script>
     <script src="js/footer-loader.js"></script>
+    <script src="js/page-text-loader.js"></script>
 
     <style>
         /* Honor Intro Section */

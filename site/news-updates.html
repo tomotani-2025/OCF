@@ -15,7 +15,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
-<body class="news-page">
+<body class="news-page" data-text-page="news">
     <header class="site-header">
         <div class="container">
             <a href="index.html" class="logo">
@@ -46,8 +46,8 @@
     <main>
         <section class="page-header">
             <div class="container">
-                <h1>News + Updates</h1>
-                <p>Latest updates from our projects and communities.</p>
+                <h1 data-editable="news_page_title">News + Updates</h1>
+                <p data-editable="news_page_subtitle">Latest updates from our projects and communities.</p>
             </div>
         </section>
 
@@ -113,8 +113,10 @@
 
     <script src="js/main.js?v=3"></script>
     <script src="js/footer-loader.js"></script>
-    <script src="js/supabase-client.js?v=2"></script>
-    <script src="js/news.js?v=11"></script>
+    <script src="js/supabase-client.js?v=4"></script>
+    <script src="js/page-text-loader.js"></script>
+    <script src="js/title-case.js?v=1"></script>
+    <script src="js/news.js?v=12"></script>
 
     <style>
         /* News Page Specific Styles */
